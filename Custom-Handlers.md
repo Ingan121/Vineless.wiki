@@ -1,0 +1,61 @@
+## Vineless Custom Handlers
+* Vineless supports writing your own handler for processing the license generation and key parsing
+## Writing a custom handler
+* Write a JS file to `lib/customhandlers/<handler_name>.js` with the following content:
+
+```js
+export default class YourCustomHandlerName {
+    constructor(host, sessions) {
+        this.host = host;
+        this.sessions = sessions;
+    }
+
+    async generateChallenge(pssh, extra) {
+        const { serverCert, sessionId, tab } = extra;
+        
+        // your challenge generation handler here
+        
+        return {
+            sessionKey: sessionIdToUse,
+            sessionValue: "Whatever you want to store",
+            challenge: challengeB64
+        };
+    }
+
+    async parseLicense(body) {
+        // your license parsing logic here
+
+        const log = {
+            type: "WIDEVINE",
+            pssh_data: "AAAAXHBzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADwSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCRI88aJmwY=",
+            keys: [{
+                kid: "9eb4050de44b4802932e27d75083e266",
+                k: "166634c675823c235a4a9446fad52e4d"
+            }],
+            timestamp: Math.floor(Date.now() / 1000),
+        }
+
+        return {
+            pssh: log.pssh_data,
+            log: log,
+            sessionKey: sessionId // to delete finished session, must be the same as the one provided in generateChallenge
+        }
+    }
+}
+```
+
+* In `lib/customhandlers/main.js`, import your handler and put it into the `CustomHandlers` object.
+
+```js
+import YourCustomHandlerName from "./yourhandler.js"
+
+export const CustomHandlers = {
+    "hardcoded": { /* ... */ },
+    "yourhandler": {
+        "name": "Your Custom Handler's Name",
+        "description": "Your Custom Handler's Description",
+        "handler": YourCustomHandlerName, // the imported handler class
+        "for": "WIDEVINE", // or "PLAYREADY", omit for both
+        "disabled": false // true hides it from the list
+    }
+};
