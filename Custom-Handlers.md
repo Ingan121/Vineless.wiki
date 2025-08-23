@@ -16,13 +16,16 @@ export default class YourCustomHandlerName {
         // your challenge generation handler here
         
         return {
-            sessionKey: sessionIdToUse,
+            sessionKey: sessionIdToUse, // Must be Widevine request ID for Widevine, extra.sessionId for PlayReady
             sessionValue: "Whatever you want to store",
-            challenge: challengeB64
+            challenge: challengeB64 // base64-encoded challenge data to return
         };
     }
 
-    async parseLicense(body) {
+    async parseLicense(body, session) {
+        // body: base64-encoded license data
+        // session: sessionValue you returned in generateChallenge
+
         // your license parsing logic here
 
         const log = {
@@ -37,8 +40,7 @@ export default class YourCustomHandlerName {
 
         return {
             pssh: log.pssh_data,
-            log: log,
-            sessionKey: sessionId // to delete finished session, must be the same as the one provided in generateChallenge
+            log: log
         }
     }
 }
