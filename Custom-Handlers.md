@@ -5,31 +5,31 @@
 
 ```js
 export default class YourCustomHandlerName {
-    constructor(host, sessions) {
+    constructor(host) {
         this.host = host;
-        this.sessions = sessions;
     }
 
     async generateChallenge(pssh, extra) {
         const { serverCert, sessionId, tab } = extra;
         
         // your challenge generation handler here
+        // this.session = new SomeInternalHandler();
+        // const challenge = await this.session.generateChallenge(pssh);
         
         return {
             sessionKey: sessionIdToUse, // Must be Widevine request ID for Widevine, extra.sessionId for PlayReady
-            sessionValue: "Whatever you want to store",
             challenge: challengeB64 // base64-encoded challenge data to return
         };
     }
 
-    async parseLicense(body, session) {
+    async parseLicense(body) {
         // body: base64-encoded license data
-        // session: sessionValue you returned in generateChallenge
 
         // your license parsing logic here
+        // const keys = await this.session.parseLicense(body);
 
         const log = {
-            type: "WIDEVINE",
+            type: "WIDEVINE", // or "PLAYREADY" or "CLEARKEY"
             pssh_data: "AAAAXHBzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADwSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCRI88aJmwY=",
             keys: [{
                 kid: "9eb4050de44b4802932e27d75083e266",
