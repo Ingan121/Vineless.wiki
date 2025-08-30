@@ -5,42 +5,36 @@
 
 ```js
 export default class YourCustomHandlerName {
-    constructor(host) {
+    constructor(host, keySystem, sessionId, tab) {
         this.host = host;
+        this.keySystem = keySystem;
+        this.sessionId = sessionId;
+        this.tab = tab;
     }
 
     async generateChallenge(pssh, extra) {
-        const { serverCert, sessionId, tab } = extra;
+        const { serverCert } = extra;
         
         // your challenge generation handler here
         // this.session = new SomeInternalHandler();
         // const challenge = await this.session.generateChallenge(pssh);
         
-        return {
-            sessionKey: sessionIdToUse, // Must be Widevine request ID for Widevine, extra.sessionId for PlayReady
-            challenge: challengeB64 // base64-encoded challenge data to return
-        };
+        return challenge; // base64-encoded challenge data to return
     }
 
-    async parseLicense(body) {
-        // body: base64-encoded license data
+    async parseLicense(license) {
+        // license: base64-encoded license data
 
         // your license parsing logic here
         // const keys = await this.session.parseLicense(body);
 
-        const log = {
+        return {
             type: "WIDEVINE", // or "PLAYREADY" or "CLEARKEY"
-            pssh_data: "AAAAXHBzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADwSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCRI88aJmwY=",
+            pssh: "AAAAXHBzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADwSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCQSEDAvgN1BHkiGvKW7H4AYoCRI88aJmwY=",
             keys: [{
                 kid: "9eb4050de44b4802932e27d75083e266",
                 k: "166634c675823c235a4a9446fad52e4d"
-            }],
-            timestamp: Math.floor(Date.now() / 1000),
-        }
-
-        return {
-            pssh: log.pssh_data,
-            log: log
+            }]
         }
     }
 }
