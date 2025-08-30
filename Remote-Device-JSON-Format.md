@@ -2,14 +2,14 @@
 * Designed for [pywidevine](https://github.com/devine-dl/pywidevine) and [pyplayready](https://git.gay/ready-dl/pyplayready)'s serve feature.
 ```json
 {
-    "type": "WIDEVINE",
-    "device_name": "public",
-    "device_type": "ANDROID",
-    "host": "https://cdrm-project.com/remotecdm/widevine",
-    "name_override": "CDRM-Project Public Widevine API",
-    "secret": "CDRM",
-    "security_level": 3,
-    "system_id": 22590
+    "type": "WIDEVINE",
+    "device_name": "public",
+    "device_type": "ANDROID",
+    "host": "https://cdrm-project.com/remotecdm/widevine",
+    "name_override": "CDRM-Project Public Widevine API",
+    "secret": "CDRM",
+    "security_level": 3,
+    "system_id": 22590
 }
 ```
 * `type`: `WIDEVINE` or `PLAYREADY`, assumes `WIDEVINE` if omitted.
@@ -28,66 +28,66 @@
 
 ```json
 {
-    "type": "WIDEVINE",
-    "device_name": "public",
-    "device_type": "ANDROID",
-    "host": "https://cdrm-project.com/remotecdm/widevine",
-    "name_override": "SuperGeneric Sample for CDRM-Project Widevine",
-    "security_level": 3,
-    "system_id": 22590,
-    "sg_api_conf": {
-        "headers": {
-            "Content-Type": "application/json",
-            "X-Secret-Key" : "{secret}"
- },
-        "generateChallenge": [
- {
-                "method": "GET",
-                "url": "/{device_name}/open",
-                "sessionIdResKeyName": "data.session_id"
- },
- {
-                "method": "POST",
-                "url": "/{device_name}/set_service_certificate",
-                "sessionIdKeyName": "session_id",
-                "serverCertKeyName": "certificate",
-                "serverCertOnly": true
- },
- {
-                "method": "POST",
-                "url": "/{device_name}/get_license_challenge/AUTOMATIC",
-                "bodyObj": {
-                    "privacy_mode": true
- },
-                "sessionIdKeyName": "session_id",
-                "psshKeyName": "init_data",
-                "challengeKeyName": "data.challenge_b64"
- }
- ],
-        "parseLicense": [
- {
-                "method": "POST",
-                "url": "/{device_name}/parse_license",
-                "sessionIdKeyName": "session_id",
-                "licenseKeyName": "license_message"
- },
- {
-                "method": "POST",
-                "url": "/{device_name}/get_keys/CONTENT",
-                "sessionIdKeyName": "session_id",
-                "contentKeysKeyName": "data.keys"
- },
- {
-                "method": "GET",
-                "url": "/{device_name}/close/%s"
- }
- ],
-        "keyParseRules": {
-            "keyKeyName": "key",
-            "kidKeyName": "key_id"
- },
-        "messageKey": "message"
- }
+    "type": "WIDEVINE",
+    "device_name": "public",
+    "device_type": "ANDROID",
+    "host": "https://cdrm-project.com/remotecdm/widevine",
+    "name_override": "SuperGeneric Sample for CDRM-Project Widevine",
+    "security_level": 3,
+    "system_id": 22590,
+    "sg_api_conf": {
+        "headers": {
+            "Content-Type": "application/json",
+            "X-Secret-Key" : "{secret}"
+        },
+        "generateChallenge": [
+            {
+                "method": "GET",
+                "url": "/{device_name}/open",
+                "sessionIdResKeyName": "data.session_id"
+            },
+            {
+                "method": "POST",
+                "url": "/{device_name}/set_service_certificate",
+                "sessionIdKeyName": "session_id",
+                "serverCertKeyName": "certificate",
+                "serverCertOnly": true
+            },
+            {
+                "method": "POST",
+                "url": "/{device_name}/get_license_challenge/AUTOMATIC",
+                "bodyObj": {
+                    "privacy_mode": true
+                },
+                "sessionIdKeyName": "session_id",
+                "psshKeyName": "init_data",
+                "challengeKeyName": "data.challenge_b64"
+            }
+        ],
+        "parseLicense": [
+            {
+                "method": "POST",
+                "url": "/{device_name}/parse_license",
+                "sessionIdKeyName": "session_id",
+                "licenseKeyName": "license_message"
+            },
+            {
+                "method": "POST",
+                "url": "/{device_name}/get_keys/CONTENT",
+                "sessionIdKeyName": "session_id",
+                "contentKeysKeyName": "data.keys"
+            },
+            {
+                "method": "GET",
+                "url": "/{device_name}/close/%s"
+            }
+        ],
+        "keyParseRules": {
+            "keyKeyName": "key",
+            "kidKeyName": "key_id"
+        },
+        "messageKey": "message"
+    }
 }
 ```
 * `KeyName` (`string` or `string[]`): A dot-separated string or an array of strings denoting nested property names. E.g., `data.session_id` or `['data', 'session_id']`.
@@ -106,36 +106,36 @@
 * `url` (`URL`): The URL to send the request to.
 * `headers` (`HeaderObject`): Headers to include in the request, will be merged with the base headers (`sg_api_conf.headers`)
 * Request body keys
-    * `bodyObj` (Object): The static part of the JSON request body
-    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
-    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
-    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
-    * `serverCertOnly` (`boolean`): If true, this request will be performed only if the server certificate to send is available
+    * `bodyObj` (Object): The static part of the JSON request body
+    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
+    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
+    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
+    * `serverCertOnly` (`boolean`): If true, this request will be performed only if the server certificate to send is available
 * Result parsing keys
-    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
-    * `challengeKeyName` (`KeyName`): The key name to parse the challenge data returned in the response
-    * `encodeB64` (`boolean`): If true, the returned challenge data will be base64-encoded before the next processing step
-    * `bundleInKeyMessage` (`boolean`, PlayReady-only): If true, the challenge will be bundled in the PlayReady XML-enclosed key message format, before being passed to the web page JavaScript
+    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
+    * `challengeKeyName` (`KeyName`): The key name to parse the challenge data returned in the response
+    * `encodeB64` (`boolean`): If true, the returned challenge data will be base64-encoded before the next processing step
+    * `bundleInKeyMessage` (`boolean`, PlayReady-only): If true, the challenge will be bundled in the PlayReady XML-enclosed key message format, before being passed to the web page JavaScript
 * `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
 ### `ParseLicenseRequest`
 * `method` (`string`): HTTP method to use for the request (e.g., `"GET"`, `"POST"`)
 * `url` (`URL`): The URL to send the request to.
 * `headers` (`HeaderObject`): Headers to include in the request, will be merged with the base headers (`sg_api_conf.headers`)
 * Request body keys
-    * `bodyObj` (Object): The static part of the JSON request body
-    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
-    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
-    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
-    * `challengeKeyName` (`KeyName`): The key name to use for the challenge data in the request body
-    * `licenseKeyName` (`KeyName`): The key name to use for the license data in the request body
+    * `bodyObj` (Object): The static part of the JSON request body
+    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
+    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
+    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
+    * `challengeKeyName` (`KeyName`): The key name to use for the challenge data in the request body
+    * `licenseKeyName` (`KeyName`): The key name to use for the license data in the request body
 * Result parsing keys
-    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
-    * `contentKeysKeyName` (`KeyName`): The key name to parse the content keys returned in the response
+    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
+    * `contentKeysKeyName` (`KeyName`): The key name to parse the content keys returned in the response
 * `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
 ### `KeyParseRules`
 * `regex` (Object): Provide this to enable the regex mode. `keyKeyName` and `kidKeyName` will be ignored if this is set.
-    * `data` (`string`): The regex pattern to match the content key in the content keys array. Use parentheses to define capturing groups for the key ID and key value. Example: `"--key ([0-9a-fA-F]+):([0-9a-fA-F]+)"`
-    * `keyFirst` (`boolean`): If true, the first capturing group is treated as the key, and the second as the key ID.
+    * `data` (`string`): The regex pattern to match the content key in the content keys array. Use parentheses to define capturing groups for the key ID and key value. Example: `"--key ([0-9a-fA-F]+):([0-9a-fA-F]+)"`
+    * `keyFirst` (`boolean`): If true, the first capturing group is treated as the key, and the second as the key ID.
 * `keyKeyName` (`KeyName`): The key name to parse the content key in the content keys array
 * `kidKeyName` (`KeyName`): The key name to parse the key ID in the content keys array
 * `base64` (`boolean`): Set to true if the content keys are base64-encoded. Set to false if they are hex-encoded.
