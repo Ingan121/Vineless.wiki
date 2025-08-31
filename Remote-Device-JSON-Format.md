@@ -13,7 +13,7 @@
 }
 ```
 * `type`: `WIDEVINE` or `PLAYREADY`, assumes `WIDEVINE` if omitted.
-* `device_name`* (or `name`): Device name. Required unless `name_override` is set.
+* `device_name`* (or `name`): Device name. Required unless `name_override` is set and this is a SuperGeneric device that does not use `{device_name}` in the request URLs.
 * `device_type` (Widevine only): `ANDROID` or `CHROME`
 * `host`*: The base URL of the remote server. Required unless this is a SuperGeneric device.
 * `name_override`: Device name to show in the remote devices list in the Vineless panel, will use `${host}/${device_name}` if omitted.
@@ -96,10 +96,13 @@
 ### Root object of `sg_api_conf`
 * `headers` (`HeaderObject`): The base headers to include in the request, will be merged with the request-specific headers.
 * `overrideHeaders` (Object): Use this to override some [restricted headers](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header). Only works on Firefox-based browsers due to Chromium's Manifest V3 limitation.
+    * `urls` (`string[]`): An array of URL patterns to match for this override. URL patterns follow the [match patterns](https://developer.chrome.com/docs/extensions/mv3/match_patterns/) syntax.
+    * `headers` (Object): The headers to override for the matched URLs.
 * `generateChallenge` (`GenerateChallengeRequest` or `GenerateChallengeRequest[]`): An array of requests or a single request to perform in order to generate a license challenge.
 * `parseLicense` (`ParseLicenseRequest` or `ParseLicenseRequest[]`): An array of requests or a single request to perform in order to parse a license.
 * `keyParseRules` (`KeyParseRules`): An array of rules to apply when parsing keys from the response.
 * `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong.
+* `prPsshAsIs` (`boolean`, PlayReady-only): If true, the PSSH data will be sent as-is without any decoding. If false, the decoded XML WRM header string will be used.
 * Missing elements in the root object will be substituted with the default values. (which are the same as the example above)
 ### `GenerateChallengeRequest`
 * `method` (`string`): HTTP method to use for the request (e.g., `"GET"`, `"POST"`)
