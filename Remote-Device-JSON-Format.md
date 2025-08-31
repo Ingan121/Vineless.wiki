@@ -90,7 +90,7 @@
     }
 }
 ```
-* `KeyName` (`string` or `string[]`): A dot-separated string or an array of strings denoting nested property names. E.g., `data.session_id` or `['data', 'session_id']`.
+* `KeyName` (`string` or `string[]`): A dot-separated string or an array of strings denoting nested property names. E.g., `'data.session_id'` or `['data', 'session_id']`.
 * `URL` (`string`): A string that may contain `{device_name}` and `%s`. `{device_name}` will be replaced with the actual device name. `%s` will be replaced with the session ID. The base URL (`host` in the JSON root) will be prepended to this URL.
 * `HeaderObject` (Object): An object representing the headers to include in the request. A header having a value of `{secret}` will be replaced with the actual secret key defined as the `secret` property in the JSON root. If the `secret` property is missing, the header will be omitted.
 ### Root object of `sg_api_conf`
