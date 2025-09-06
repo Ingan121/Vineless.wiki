@@ -51,7 +51,7 @@ export const CustomHandlers = {
         "name": "Your Custom Handler's Name",
         "description": "Your Custom Handler's Description",
         "handler": YourCustomHandlerName, // the imported handler class
-        "for": "WIDEVINE", // or "PLAYREADY", omit for both
+        "for": "widevine", // or "playready", omit for both
         "disabled": false // true hides it from the list
     }
 };
