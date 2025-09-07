@@ -13,7 +13,7 @@
 }
 ```
 * `type`: `WIDEVINE` or `PLAYREADY`, assumes `WIDEVINE` if omitted.
-* `device_name`* (or `name`): Device name. Required unless `name_override` is set and this is a SuperGeneric device that does not use `{device_name}` in the request URLs.
+* `device_name`* (or `name`): Device name.
 * `device_type` (Widevine only): `ANDROID` or `CHROME`
 * `host`*: The base URL of the remote server. Required unless this is a SuperGeneric device.
 * `name_override`: Device name to show in the remote devices list in the Vineless panel, will use `${host}/${device_name}` if omitted.
@@ -94,14 +94,14 @@
 * `URL` (`string`): A string that may contain `{device_name}` and `%s`. `{device_name}` will be replaced with the actual device name. `%s` will be replaced with the session ID. The base URL (`host` in the JSON root) will be prepended to this URL.
 * `HeaderObject` (Object): An object representing the headers to include in the request. A header having a value of `{secret}` will be replaced with the actual secret key defined as the `secret` property in the JSON root. If the `secret` property is missing, the header will be omitted.
 ### Root object of `sg_api_conf`
-* `headers` (`HeaderObject`): The base headers to include in the request, will be merged with the request-specific headers.
+* `headers` (`HeaderObject`): The base headers to include in the request; will be merged with the request-specific headers.
 * `overrideHeaders` (Object): Use this to override some [restricted headers](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header). Only works on Firefox-based browsers due to Chromium's Manifest V3 limitation.
     * `urls` (`string[]`): An array of URL patterns to match for this override. URL patterns follow the [match patterns](https://developer.chrome.com/docs/extensions/mv3/match_patterns/) syntax.
     * `headers` (Object): The headers to override for the matched URLs.
 * `generateChallenge` (`GenerateChallengeRequest` or `GenerateChallengeRequest[]`): An array of requests or a single request to perform in order to generate a license challenge.
 * `parseLicense` (`ParseLicenseRequest` or `ParseLicenseRequest[]`): An array of requests or a single request to perform in order to parse a license.
-* `keyParseRules` (`KeyParseRules`): An array of rules to apply when parsing keys from the response.
-* `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong.
+* `keyParseRules` (`KeyParseRules`): Rules to apply when parsing keys from the response.
+* `messageKey` (`KeyName`): The key name of the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong.
 * `prPsshAsIs` (`boolean`, PlayReady-only): If true, the PSSH data will be sent as-is without any decoding. If false, the decoded XML WRM header string will be used.
 * Missing elements in the root object will be substituted with the default values. (which are the same as the example above)
 ### `GenerateChallengeRequest`
@@ -110,31 +110,31 @@
 * `headers` (`HeaderObject`): Headers to include in the request, will be merged with the base headers (`sg_api_conf.headers`)
 * Request body keys
     * `bodyObj` (Object): The static part of the JSON request body
-    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
-    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
-    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
-    * `serverCertOnly` (`boolean`): If true, this request will be performed only if the server certificate to send is available
+    * `sessionIdKeyName` (`KeyName`): The key name to put the session ID in the request body
+    * `psshKeyName` (`KeyName`): The key name to put the PSSH data in the request body
+    * `serverCertKeyName` (`KeyName`): The key name to put the server certificate data in the request body
 * Result parsing keys
-    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
-    * `challengeKeyName` (`KeyName`): The key name to parse the challenge data returned in the response
+    * `sessionIdResKeyName` (`KeyName`): The key name of the session ID returned in the response
+    * `challengeKeyName` (`KeyName`): The key name of the challenge data returned in the response
     * `encodeB64` (`boolean`): If true, the returned challenge data will be base64-encoded before the next processing step
     * `bundleInKeyMessage` (`boolean`, PlayReady-only): If true, the challenge will be bundled in the PlayReady XML-enclosed key message format, before being passed to the web page JavaScript
-* `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
+* `serverCertOnly` (`boolean`): If true, this request will be performed only if there is a server certificate to send
+* `messageKey` (`KeyName`): The key name of the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
 ### `ParseLicenseRequest`
 * `method` (`string`): HTTP method to use for the request (e.g., `"GET"`, `"POST"`)
 * `url` (`URL`): The URL to send the request to.
 * `headers` (`HeaderObject`): Headers to include in the request, will be merged with the base headers (`sg_api_conf.headers`)
 * Request body keys
     * `bodyObj` (Object): The static part of the JSON request body
-    * `sessionIdKeyName` (`KeyName`): The key name to use for the session ID in the request body
-    * `psshKeyName` (`KeyName`): The key name to use for the PSSH data in the request body
-    * `serverCertKeyName` (`KeyName`): The key name to use for the server certificate data in the request body
-    * `challengeKeyName` (`KeyName`): The key name to use for the challenge data in the request body
-    * `licenseKeyName` (`KeyName`): The key name to use for the license data in the request body
+    * `sessionIdKeyName` (`KeyName`): The key name to put the session ID in the request body
+    * `psshKeyName` (`KeyName`): The key name to put the PSSH data in the request body
+    * `serverCertKeyName` (`KeyName`): The key name to put the server certificate data in the request body
+    * `challengeKeyName` (`KeyName`): The key name to put the challenge data in the request body
+    * `licenseKeyName` (`KeyName`): The key name to put the license data in the request body
 * Result parsing keys
-    * `sessionIdResKeyName` (`KeyName`): The key name to parse the session ID returned in the response
-    * `contentKeysKeyName` (`KeyName`): The key name to parse the content keys returned in the response
-* `messageKey` (`KeyName`): The key name to parse the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
+    * `sessionIdResKeyName` (`KeyName`): The key name of the session ID returned in the response
+    * `contentKeysKeyName` (`KeyName`): The key name of the content keys returned in the response
+* `messageKey` (`KeyName`): The key name of the server message returned in the response. The last found message will be shown in the error notification message if something goes wrong. Preferred over `sg_api_conf.messageKey` if this exists
 ### `KeyParseRules`
 * `regex` (Object): Provide this to enable the regex mode. `keyKeyName` and `kidKeyName` will be ignored if this is set.
     * `data` (`string`): The regex pattern to match the content key in the content keys array. Use parentheses to define capturing groups for the key ID and key value. Example: `"--key ([0-9a-fA-F]+):([0-9a-fA-F]+)"`
